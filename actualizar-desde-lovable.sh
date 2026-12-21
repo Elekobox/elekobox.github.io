@@ -9,6 +9,10 @@ PUBLICADA="https://elekobox-digital-showcase.lovable.app"
 
 [ -d "$SRC/.git" ] || gh repo clone Elekobox/elekobox-digital-showcase "$SRC"
 cd "$SRC"
+# Esta copia solo sirve para compilar: se descartan los archivos que cambia el build
+git checkout -q -- .
+grep -qx "package-lock.json" .git/info/exclude || echo "package-lock.json" >> .git/info/exclude
+grep -qx "vite.pages.config.ts" .git/info/exclude || echo "vite.pages.config.ts" >> .git/info/exclude
 git pull --ff-only -q
 npm install --no-audit --no-fund --silent
 
