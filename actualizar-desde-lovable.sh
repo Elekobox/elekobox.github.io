@@ -31,9 +31,11 @@ npx vite build --config vite.pages.config.ts >/dev/null
 # Copiar a la carpeta publicada (se borra lo generado antes, se conservan .git, logo y scripts)
 cd "$WEB"
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .gitignore ! -name .nojekyll ! -name logo.png \
-  ! -name actualizar-desde-lovable.sh ! -name encargo-lovable.md -exec rm -rf {} +
+  ! -name actualizar-desde-lovable.sh ! -name encargo-lovable.md \
+  ! -name 'google*.html' ! -name sitemap.xml -exec rm -rf {} +
 cp -r "$SRC/dist/client/." .
 touch .nojekyll
+grep -q "^Sitemap:" robots.txt || printf "\nSitemap: https://elekobox.github.io/sitemap.xml\n" >> robots.txt
 
 # Imágenes que Lovable guarda en su servidor (/__l5e/assets-v1/...): se descargan de la web publicada en Lovable
 for f in "$SRC"/src/assets/*.asset.json; do
